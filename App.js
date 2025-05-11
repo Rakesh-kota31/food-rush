@@ -1,13 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-const parent = React.createElement(
-    "div",
-    {id: "parent"},
-    "HI Rakesh Kota"
+const jsxHeading = (<div id="parent">
+    <h1>H1 tag</h1>
+    <p>Paragraph tag</p>
+  </div> 
 );
 
-//console.log(parent);
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(parent);
+root.render(jsxHeading);
