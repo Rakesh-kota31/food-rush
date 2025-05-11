@@ -21,8 +21,10 @@ const CompositionExample = () => {
     return (
         <div>
             <h1>Composition Example</h1>
+            {12345}
+            {HeadingComponent()}
             <HeadingComponent/>
-            <HeadingComponent2/>
+            <HeadingComponent2></HeadingComponent2>
         </div>
 );
 }
