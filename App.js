@@ -1,32 +1,104 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-// This is a simple React component that renders a heading or React element
-const jsxHeading = (<div id="parent">
-    <h1>H1 tag</h1>
-    <p>Paragraph tag</p>
-  </div> 
-);
+/*
+    AppComponent
+    - Header Component
+        - Logo
+        - Navigation
+    - Body Component
+        - Search 
+        - RestaurantList
+            - RestaurantCard
+                - RestaurantImage
+                - RestaurantName
+                - RestaurantRating
+                - RestaurantCuisine
+                - RestaurantDeliveryTime
+    - Footer Component
+        - Links
 
-// React Functional Component -> React Functional component is a JS fucntion that return a react or JSX element or object
+*/
 
-const HeadingComponent = () => <h1>This is a Heading</h1>;
-
-const HeadingComponent2 = () => {
-    return <h1>This is a Heading</h1>;
+const HeaderComponent = () => {
+    return (
+        <div className="header">
+            <div className="logo-container">
+                <img className="logo" alt="Not Rendered"  src="https://images-platform.99static.com//Ba6VdSQsbU4OpiyQEzLi7yHy9KQ=/440x521:1494x1575/fit-in/500x500/99designs-contests-attachments/127/127439/attachment_127439993" />
+            </div>
+            <div className="nav-container">
+                <ul className="nav-list">
+                    <li className="nav-item">Home</li>
+                    <li className="nav-item">About</li>
+                    <li className="nav-item">Contact</li>
+                    <li className="nav-item">Cart</li>
+                </ul>
+            </div>
+        </div>
+    )
 }
 
-// Component Composition
-const CompositionExample = () => {
+const restaurantsData = [
+    {
+        name: "KFC",
+        Rating: 4.4,
+        Cuisine: "Fast Food",
+        DeliveryTime: "30 mins",
+        image: "https://images-platform.99static.com//Ba6VdSQsbU4OpiyQEzLi7yHy9KQ=/440x521:1494x1575/fit-in/500x500/99designs-contests-attachments/127/127439/attachment_127439993"
+    },
+    {
+        name: "Dominos",
+        Rating: 4.5,
+        Cuisine: "Fast Food",
+        DeliveryTime: "30 mins",
+        image: "https://images-platform.99static.com//Ba6VdSQsbU4OpiyQEzLi7yHy9KQ=/440x521:1494x1575/fit-in/500x500/99designs-contests-attachments/127/127439/attachment_127439993"
+    }
+]
+
+const RestaurantCard = (props) => {
+    const {name, deliveryTime, ratings, cuisine, image} = props;
+    return (
+        <div className="restaurant-card">
+            <img className="restaurant-image" alt="Not Rendered" src={image} />
+            <h4>{name}</h4>
+            <h5 >Rating: {ratings}</h5>
+            <h5 >Cuisine: {cuisine}</h5>
+            <h5 >Delivery Time: {deliveryTime}</h5>
+        </div>
+    )
+}
+
+const BodyComponent = () => {
+    return (
+        <div className="body">
+            <div className="search-container">  
+                <h5 className="search">Search</h5>
+            </div>
+            <div className="restaurant-list">   
+                {restaurantsData.map((restaurant, index) => (
+                    <RestaurantCard
+                        key={index}
+                        name={restaurant.name}
+                        deliveryTime={restaurant.DeliveryTime}
+                        ratings={restaurant.Rating}
+                        cuisine={restaurant.Cuisine}
+                        image={restaurant.image}
+                    />
+                ))}
+            </div>
+        </div>
+    )
+}
+
+const AppComponent = () => {
     return (
         <div>
-            <h1>Composition Example</h1>
-            {12345}
-            {HeadingComponent()}
-            <HeadingComponent/>
-            <HeadingComponent2></HeadingComponent2>
+            <HeaderComponent />
+            <BodyComponent/>
         </div>
-);
+    )
 }
+
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<CompositionExample/>);
+root.render(<AppComponent />);
