@@ -1,27 +1,26 @@
 import RestaurantCard from "./RestaurantCard";
-import { restaurantsData } from "../utils/restaurantsData";
 import { useState} from "react";
+import {restData} from "../utils/restData"
 
 const BodyComponent = () => {
-    const [restaurants, setRestaurants] = useState(restaurantsData);
+    const [restaurants, setRestaurants] = useState(restData);
     return (
         <div className="body">
             <div className="filter-container">  
                 <button className="filter-button" onClick={
                     () => {
-                        setRestaurants(restaurants.filter(res => res.Rating > 4.0));
+                        setRestaurants(restaurants.filter(res => res.info.avgRating > 4.0));
                     }
                 }>Top Rated Restaurants</button>
             </div>
             <div className="restaurant-list">   
                 {restaurants.map((restaurant, index) => (
                     <RestaurantCard
-                        key={index}
-                        name={restaurant.name}
-                        deliveryTime={restaurant.DeliveryTime}
-                        ratings={restaurant.Rating}
-                        cuisine={restaurant.Cuisine}
-                        image={restaurant.image}
+                        key={restaurant?.info?.id}
+                        name={restaurant?.info?.name}
+                        deliveryTime={restaurant.info.sla.deliveryTime}
+                        ratings={restaurant.info.avgRating}   
+                        image={restaurant.info.cloudinaryImageId}
                     />
                 ))}
             </div>
