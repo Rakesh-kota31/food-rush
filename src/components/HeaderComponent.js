@@ -1,6 +1,7 @@
 import { LOGO_URL } from "../utils/constants";
-
+import {useState} from "react"
 const HeaderComponent = () => {
+    const [loginbtn, setLoginBtn] = useState("Login");
     return (
         <div className="header">
             <div className="logo-container">
@@ -13,6 +14,11 @@ const HeaderComponent = () => {
                     <li className="nav-item">Contact</li>
                     <li className="nav-item">Cart</li>
                 </ul>
+                <button className="login-button" onClick={
+                    () => {
+                        setLoginBtn(loginbtn === "Login" ? "Logout" : "Login");
+                    }
+                }>{loginbtn}</button>
             </div>
         </div>
     )
