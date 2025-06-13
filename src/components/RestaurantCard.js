@@ -1,13 +1,20 @@
 import { CDN_URL } from "../utils/constants";
-
+// <h4 className="restaurant-cuisines">Cuisines: {cuisines}</h4>
 const RestaurantCard = (props) => {
-    const {name, deliveryTime, ratings, image} = props;
+    const {name, deliveryTime, ratings, image, cuisines, costForTwo, areaName} = props;
     return (
         <div className="restaurant-card">
-            <img className="restaurant-image" alt="Not Rendered" src={CDN_URL+image} />
-            <h4 className="restaurant-name">{name}</h4>
-            <h5 className="restaurant-rating">Rating: {ratings}</h5>
-            <h5 className="restaurant-delivery-time">Delivery Time: {deliveryTime}</h5>
+            <div className="restaurant-image-container">
+                <img className="restaurant-image" alt="Not Rendered" src={CDN_URL+image} />
+            </div>
+            <div className="restaurant-details">
+                <h3 className="restaurant-name">{name}</h3>
+                <h4 className="restaurant-rating">Rating: {ratings}</h4>
+                <h4 className="restaurant-delivery-time">Delivery Time: {deliveryTime}</h4>
+                
+                <h4 className="restaurant-cost-for-two">Cost for Two: ₹{costForTwo/100}</h4>
+                <h4 className="restaurant-area-name">{areaName}</h4>
+            </div>
         </div>
     )
 }

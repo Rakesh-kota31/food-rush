@@ -2,7 +2,8 @@
     display: flex;
     justify-content: space-between;
     border: 1px solid black;
-    background-color: aqua;
+    background-color: rgb(135, 213, 223);
+    
 }
 
 .nav-container {
@@ -23,11 +24,13 @@
     padding: 10px;
     width: 150px;
     height: 150px;
+    margin-left: 50px;
+    border-radius: 80%;
 }
 
 .restaurant-card{
     width: 200px;
-    height: 400px;
+    height: 450px;
     margin: 10px;
     padding: 2px;
     border: 1px solid lightgray;
@@ -51,6 +54,8 @@
 
 .body {
     border: 1px solid black;
+    margin-top: 10px;
+    padding: 10px;
 }
 
 .shimmer-container {
@@ -68,15 +73,60 @@
 }
 
 .login-button{
-    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(135, 213, 223);
+    margin: 50px;
+    font-size: 25px;
+}
+
+.filter-container{
+    display: flex;
+}
+
+.search-input{
+    border: 1px solid black;
+    padding: 5px;
+    height: 20px;
+    width: 250px;
+    margin-left: 12px;
+}
+
+.search-button{
+    padding: 5px;
     background-color: #4CAF50;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    margin-left: 10px;
+    height: 33px;
+    width: 75px;
 }
 
-.filter-container{
-    display: flex;
-   
+.filter-button{
+    padding: 5px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    height: 33px;
+    width: 200px;
+}
+
+.show-more-button{
+    padding: 5px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    height: 33px;
+    width: 200px;
+}
+
+.restaurant-details{
+    margin-left: 5px;
 }

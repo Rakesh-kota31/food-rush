@@ -14,8 +14,18 @@ const BodyComponent = () => {
     const fetchData = async () => {
         const jsonData = await fetch("https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.971599&lng=77.594566&page_type=DESKTOP_WEB_LISTING");
         const data = await jsonData.json();
+        
+        console.log(data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants)
         setRestaurants(data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants);
         setFilteredRestaurants(data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants);
+    }
+
+    const fetchMoreData = async () => {
+        const jsonData = await fetch("https://www.swiggy.com/api/seo/getListing?lat=12.960059122809971&lng=77.57337538383284&apiV2=true");
+        const data = await jsonData.json();
+        
+        console.log(data)
+
     }
 
     return restaurants.length === 0 ? <Shimmer/> :(
@@ -56,9 +66,17 @@ const BodyComponent = () => {
                         name={restaurant?.info?.name}
                         deliveryTime={restaurant.info.sla.deliveryTime}
                         ratings={restaurant.info.avgRating}   
+                        cuisines={restaurant.info.cuisines.join(", ")}
+                        costForTwo={restaurant.info.costForTwo}
                         image={restaurant.info.cloudinaryImageId}
+                        areaName={restaurant.info.areaName}
                     />
                 ))}
+            </div>
+            <div className="show-more container">
+                <button className="show-more-button" onClick={() => {
+                    fetchMoreData()
+                }}>Show More Restaurants</button>
             </div>
         </div>
     )

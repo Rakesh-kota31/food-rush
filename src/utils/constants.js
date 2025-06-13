@@ -6,5 +6,7 @@ export const CDN_URL =
 
 
 
+const url = "https://www.swiggy.com/api/seo/getListing?lat=12.960059122809971&lng=77.57337538383284&apiV2=true"
+
 
 
