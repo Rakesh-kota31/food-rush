@@ -1,5 +1,5 @@
-import { CDN_URL } from "../utils/constants";
-// <h4 className="restaurant-cuisines">Cuisines: {cuisines}</h4>
+import { CDN_URL } from "../utils/constants"
+
 const RestaurantCard = (props) => {
     const {restaurant} = props;
     return (

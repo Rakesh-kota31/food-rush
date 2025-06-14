@@ -4,9 +4,9 @@ export const LOGO_URL =
 export const CDN_URL = 
     "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
 
-export const RESTAUARANT_MENU_URL = "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=16.5061743&lng=80.6480153&restaurantId=953023"
+export const RESTAURANT_MENU_URL = 
+    "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=16.5061743&lng=80.6480153&restaurantId=";
 
-const url = "https://www.swiggy.com/api/seo/getListing?lat=12.960059122809971&lng=77.57337538383284&apiV2=true"
 
 
 

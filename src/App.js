@@ -7,6 +7,8 @@ import About from "./components/About";
 import Contact from "./components/Contact";
 import Cart from "./components/Cart";
 import Error from "./components/Error"
+import RestaurantMenu from "./components/RestaurantMenu";
+
 
 const AppComponent = () => {
     return (
@@ -42,6 +44,10 @@ const router = createBrowserRouter(
                 {
                     path: "/cart",
                     element: <Cart />
+                },
+                {
+                    path: "/restaurants/:resID",
+                    element: <RestaurantMenu />
                 }
             ],
             errorElement: <Error />,
