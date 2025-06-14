@@ -116,16 +116,6 @@
     width: 200px;
 }
 
-.show-more-button{
-    padding: 5px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    height: 33px;
-    width: 200px;
-}
 
 .restaurant-details{
     margin-left: 5px;
