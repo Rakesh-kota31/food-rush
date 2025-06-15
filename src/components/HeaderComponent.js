@@ -11,10 +11,10 @@ const HeaderComponent = () => {
             </div>
             <div className="nav-container">
                 <ul className="nav-list">
-                    <li ><Link to="/home">Home</Link></li>
-                    <li ><Link to="/about">About</Link></li>
-                    <li ><Link to="/contact">Contact</Link></li>
-                    <li ><Link to="/cart">Cart</Link></li>
+                    <li ><Link to="/home" className="link-component">Home</Link></li>
+                    <li ><Link to="/about" className="link-component">About</Link></li>
+                    <li ><Link to="/contact" className="link-component">Contact</Link></li>
+                    <li ><Link to="/cart" className="link-component">Cart</Link></li>
                 </ul>
                 <button className="login-button" onClick={
                     () => {

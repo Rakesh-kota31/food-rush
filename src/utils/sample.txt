@@ -293654,3 +293654,6 @@
     "deviceId": "ad026a5b-0d59-e82f-1c06-f606ee55117c",
     "csrfToken": "6BPpkKocfcX7-D3LBxrA4-GrmFW8xlY-yYXRctRw"
 }
+
+
+{"sortAttribute":"relevance","isFiltered":false,"queryId":"seo-data-ee409a42-3573-46c6-8c40-b3d279c05b32","seoParams":{"apiName":"CityPage","brandId":"","seoUrl":"www.swiggy.com/city/bangalore/order-online","pageType":"CITY_PAGE","businessLine":"FOOD"},"widgetOffset":{"NewListingView_category_bar_chicletranking_TwoRows":"","NewListingView_category_bar_chicletranking_TwoRows_Rendition":"","Restaurant_Group_WebView_PB_Theme":"","Restaurant_Group_WebView_SEO_PB_Theme":"","collectionV5RestaurantListWidget_SimRestoRelevance_food_seo":"11","inlineFacetFilter":"","restaurantCountWidget":""},"nextOffset":"CJY7ELQ4KICw7saK4urqLjDUEDgE"}

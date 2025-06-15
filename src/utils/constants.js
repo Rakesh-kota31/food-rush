@@ -7,6 +7,6 @@ export const CDN_URL =
 export const RESTAURANT_MENU_URL = 
     "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=16.5061743&lng=80.6480153&restaurantId=";
 
-
-
+export const MENU_ITEM_IMAGE_URL = 
+    "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_300,h_300,c_fit/"
 

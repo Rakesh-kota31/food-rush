@@ -9,11 +9,12 @@ const RestaurantCard = (props) => {
             </div>
             <div className="restaurant-details">
                 <h3 className="restaurant-name">{restaurant?.info?.name}</h3>
-                <h4 className="restaurant-rating">Rating: {restaurant.info.avgRating}</h4>
-                <h4 className="restaurant-delivery-time">Delivery Time: {restaurant.info.sla.deliveryTime}</h4>
-                
-                <h4 className="restaurant-cost-for-two">{restaurant.info.costForTwo}</h4>
-                <h4 className="restaurant-area-name">{restaurant.info.areaName}</h4>
+                <div className="res-info-container">
+                    <p className="restaurant-rating">Rating: {restaurant.info.avgRating}</p>
+                    <p className="restaurant-delivery-time">Delivery Time: {restaurant.info.sla.deliveryTime}</p>
+                    <p className="restaurant-cost-for-two">{restaurant.info.costForTwo}</p>
+                    <p className="restaurant-area-name">{restaurant.info.areaName}</p>
+                 </div>
             </div>
         </div>
     )

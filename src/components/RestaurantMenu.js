@@ -2,18 +2,19 @@ import {useState, useEffect} from "react";
 import {RESTAURANT_MENU_URL} from "../utils/constants";
 import Shimmer from "./Shimmer";
 import {useParams} from "react-router-dom";
+import MenuItemCard from "./MenuItemCard";
 
 const RestaurantMenu = () => {
     const [resInfo, SetResInfo] = useState(null);
 
-    const {resId} = useParams();
-
+    const {resID} = useParams();
+    console.log(resID);
     useEffect(() => {
         fetchMenu();
     }, []);
 
     const fetchMenu = async () => {
-        const data = await fetch(RESTAURANT_MENU_URL + resId);
+        const data = await fetch(RESTAURANT_MENU_URL + resID);
         const json = await data.json();
         console.log(json);
         SetResInfo(json.data);
@@ -31,15 +32,19 @@ const RestaurantMenu = () => {
         <div className="restaurant-menu">
             <h1>{name}</h1>
             <h2>{areaName} : {totalRatingsString}</h2>
-            <ul>
-            {
-                items.map((item) => (
-                    <li key={item.card.info.id}>
-                        {item.card.info.name} : {item.card.info.defaultPrice/100 || item.card.info.price/100}
-                    </li>
-                ))
-            }
-            </ul>
+            <div className="menu-items-container">
+                {
+                    items.map((item) => (
+                        <MenuItemCard 
+                            key = {item.card.info.id}
+                            name = {item.card.info.name}
+                            description = {item.card.info.description}
+                            isVeg = {item.card.info.isVeg}
+                            imageId = {item.card.info.imageId}
+                        />
+                    ))
+                }
+            </div>
         </div>
     )
 }
