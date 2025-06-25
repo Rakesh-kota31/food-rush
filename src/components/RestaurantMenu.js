@@ -11,6 +11,10 @@ const RestaurantMenu = () => {
     console.log(resID);
     useEffect(() => {
         fetchMenu();
+
+        return (
+            console.log("ending")
+        )
     }, []);
 
     const fetchMenu = async () => {
@@ -26,7 +30,7 @@ const RestaurantMenu = () => {
     const name = resInfo?.cards[2]?.card?.card?.info.name;
     const totalRatingsString = resInfo?.cards[2]?.card?.card?.info.totalRatingsString;
     const areaName = resInfo?.cards[2]?.card?.card?.info.areaName;
-    const items = resInfo?.cards[4].groupedCard.cardGroupMap.REGULAR.cards[2].card.card.itemCards;
+    const items = resInfo?.cards[4].groupedCard.cardGroupMap.REGULAR.cards[1].card.card.itemCards;
     
     return (
         <div className="restaurant-menu">
@@ -41,6 +45,7 @@ const RestaurantMenu = () => {
                             description = {item.card.info.description}
                             isVeg = {item.card.info.isVeg}
                             imageId = {item.card.info.imageId}
+                            price = {item.card.info.price}
                         />
                     ))
                 }
