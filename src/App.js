@@ -1,14 +1,16 @@
-import React from "react";
+import React, {lazy, Suspense} from "react";
 import ReactDOM from "react-dom/client";
 import HeaderComponent from "./components/HeaderComponent";
 import BodyComponent from "./components/BodyComponent";
 import {createBrowserRouter, RouterProvider, Outlet} from "react-router-dom";
-import About from "./components/About";
+// import About from "./components/About";
 import Contact from "./components/Contact";
 import Cart from "./components/Cart";
 import Error from "./components/Error"
 import RestaurantMenu from "./components/RestaurantMenu";
 
+
+const About = lazy(()=>import("./components/About"));
 
 const AppComponent = () => {
     return (
@@ -35,7 +37,7 @@ const router = createBrowserRouter(
                 },
                 {
                     path: "/about",
-                    element: <About />
+                    element: <Suspense fallback={<h1>Loading....</h1>}> <About/> </Suspense>
                 },
                 {
                     path: "/contact",

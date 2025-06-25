@@ -1,7 +1,8 @@
 import {MENU_ITEM_IMAGE_URL} from "../utils/constants";
 
 const MenuItemCard = (props) => {
-    const {name, description, isVeg, imageId, price} = props;
+    const {value} = props;
+    const {name, description, isVeg, imageId, price} = value.card.info;
 
     return (
         <div className="menu-item-card">
