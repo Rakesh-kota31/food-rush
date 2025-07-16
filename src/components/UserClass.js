@@ -1,4 +1,5 @@
 import React from "react";
+import {UserContext} from "../utils/constants";
 
 class UserClass extends React.Component{
     constructor(props){
@@ -34,6 +35,9 @@ class UserClass extends React.Component{
                         })
                     }
                 }>Count</button>
+                <UserContext.Consumer >
+                    {value => <div>{value.logged_in }</div>}
+                </UserContext.Consumer>
                 <h1>Count: {this.state.count}</h1>
                 <h1>{name}</h1>
                 <h2>{location}</h2>

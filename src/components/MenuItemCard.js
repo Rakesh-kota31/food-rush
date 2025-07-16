@@ -1,6 +1,32 @@
-import {MENU_ITEM_IMAGE_URL} from "../utils/constants";
+import ItemCard from "./ItemCard";
+import {useState} from "react";
 
 const MenuItemCard = (props) => {
+    const {data} = props;
+    
+    //console.log(data);
+    return (
+        <div>
+            {
+                <div className="items-container">
+                        {
+                            data.card.card.itemCards.map(item => (
+                            <ItemCard key={item.card.info.id} value={item}/>
+                            ))
+                        }
+                </div>
+            }
+        </div>
+    )
+}
+
+
+
+
+
+
+
+/*const MenuItemCard = (props) => {
     const {value} = props;
     const {name, description, isVeg, imageId, price} = value.card.info;
 
@@ -16,6 +42,6 @@ const MenuItemCard = (props) => {
             </div>
         </div>
     )
-}
+}*/
 
 export default MenuItemCard;

@@ -1,4 +1,4 @@
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard,{ withAreaLabel } from "./RestaurantCard";
 import { useState, useEffect} from "react";
 import Shimmer from "./Shimmer";
 import {Link} from "react-router-dom";
@@ -7,6 +7,8 @@ const BodyComponent = () => {
     const [restaurants, setRestaurants] = useState([]);
     const [filteredRestaurants, setFilteredRestaurants] = useState([]);
     const [searchInput, setSearchInput] = useState("");
+
+    const RestaurantCardArea = withAreaLabel(RestaurantCard);
 
     useEffect(() => {
         fetchData();
@@ -19,6 +21,7 @@ const BodyComponent = () => {
         //console.log(data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants)
         setRestaurants(data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants);
         setFilteredRestaurants(data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants);
+        console.log(data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants);
     }
 
     return restaurants.length === 0 ? <Shimmer/> :(
@@ -55,7 +58,7 @@ const BodyComponent = () => {
             <div className="restaurant-list">   
                 {filteredRestaurants.map((restaurant, index) => (
                     <Link to={"/restaurants/" + restaurant?.info?.id} key={restaurant?.info?.id} className="link-component">
-                        <RestaurantCard
+                        <RestaurantCardArea
                             restaurant = {restaurant}
                         />
                     </Link>

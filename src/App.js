@@ -8,15 +8,17 @@ import Contact from "./components/Contact";
 import Cart from "./components/Cart";
 import Error from "./components/Error"
 import RestaurantMenu from "./components/RestaurantMenu";
-
+import {UserContext} from "./utils/constants";
 
 const About = lazy(()=>import("./components/About"));
 
 const AppComponent = () => {
     return (
         <div>
-            <HeaderComponent />
-            <Outlet />
+            <UserContext.Provider value={{"logged_in":"rakesh"}}>
+                <HeaderComponent />
+                <Outlet />
+            </UserContext.Provider>
         </div>
     )
 }

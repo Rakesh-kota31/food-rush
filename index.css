@@ -127,7 +127,7 @@
 
 .link-component{
     text-decoration: none;
-    color: black;
+    color: black
 }
 
 a:link{
@@ -143,29 +143,29 @@ a:link{
 
 .restaurant-menu{
     display: grid;
-    justify-content: center;  /* Centers horizontally */
-    align-items: center;   
+    justify-content: center; 
 }
 
 .restaurant-name{
     margin: 1px;
 }
 
-.menu-item-card{
-    padding: 10px;
+.menu-item-card{  
     border: 1px solid black;
     border-radius: 10px; 
     margin-top: 10px;
     margin-bottom: 10px;
-    width: 800px;
-    height: 150px;  
     display: flex;
+    width: 650;
+    height: 150;
     justify-content: space-between;
+    padding-left: 2px;
+    
 }
 
 .menu-item-image{
-    width: 150px;
-    height: 150px;
+    height: 150;
+    width: 150;
 }
 
 .menu-items-container{
@@ -175,4 +175,46 @@ a:link{
 .user-card{
     padding: 10px;
     border: 1px solid black;
+}
+
+.resWithLabel{
+    position: absolute;
+    background: black;
+    color: white;
+}
+
+.category{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    
+}
+
+.head-container{
+    border: 1px solid gray;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.head{
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.category-title{
+    font: bold;
+    font-size: 25px;
+}
+
+.res-name {
+    text-align: center;
+    font-size: 50px;
+}
+
+.res-area {
+    text-align: center;
+    font-size: 30px;
+    margin: 0px;
 }

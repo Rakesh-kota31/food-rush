@@ -20,4 +20,16 @@ const RestaurantCard = (props) => {
     )
 }
 
+export const withAreaLabel = (RestaurantCard) => {
+    return (props) => {
+        return (
+            <div >
+                
+                <label className="resWithLabel" >{props.restaurant.info.areaName}</label>
+                <RestaurantCard  {...props }/>
+            </div>
+        )
+    }
+}
+
 export default RestaurantCard;

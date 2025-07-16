@@ -1,12 +1,16 @@
-import { LOGO_URL } from "../utils/constants";
+import { LOGO_URL, UserContext } from "../utils/constants";
 import {useState} from "react"
 import {Link} from  "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import {useContext} from "react";
 
 const HeaderComponent = () => {
     const [loginbtn, setLoginBtn] = useState("Login");
 
     const onlineStatus = useOnlineStatus();
+
+    const logged = useContext(UserContext); 
+
     return (
         <div className="header">
             <div className="logo-container">
@@ -22,8 +26,11 @@ const HeaderComponent = () => {
                 </ul>
                 <button className="login-button" onClick={
                     () => {
-                        setLoginBtn(loginbtn === "Login" ? "Logout" : "Login");
+                        setLoginBtn(logged.logged_in)
                     }
+                    /*() => {
+                        setLoginBtn(loginbtn === "Login" ? "Logout" : "Login");
+                    }*/
                 }>{loginbtn}</button>
             </div>
         </div>
