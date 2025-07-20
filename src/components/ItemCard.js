@@ -1,7 +1,18 @@
 import {MENU_ITEM_IMAGE_URL} from "../utils/constants";
+import { useDispatch } from "react-redux"; 
+import { addItem } from "../utils/cartSlice";
+
+
+
 const ItemCard = (props) => {
     const {value} = props;
     const {name, description, isVeg, imageId, price, defaultPrice} = value.card.info;
+
+    const dispatch = useDispatch();
+
+    const handleAddItem = (item) => {
+        dispatch(addItem(item));
+    }
 
     return (
         <div className="menu-item-card">
@@ -13,6 +24,11 @@ const ItemCard = (props) => {
             {
                 imageId && <div className="menu-item-image-container">
                                 <img className="menu-item-image" src={MENU_ITEM_IMAGE_URL + imageId} alt="Not Rendered"/>
+                                <button className="item-add-button" onClick={
+                                    () => {
+                                        handleAddItem(value);
+                                    }
+                                }>Add</button>
                             </div>
             }
         </div>

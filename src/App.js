@@ -9,16 +9,20 @@ import Cart from "./components/Cart";
 import Error from "./components/Error"
 import RestaurantMenu from "./components/RestaurantMenu";
 import {UserContext} from "./utils/constants";
+import appStore from "./utils/appStore";
+import { Provider } from "react-redux";
 
 const About = lazy(()=>import("./components/About"));
 
 const AppComponent = () => {
     return (
         <div>
-            <UserContext.Provider value={{"logged_in":"rakesh"}}>
+            <Provider store={appStore}>
+                <UserContext.Provider value={{"logged_in":"rakesh"}}>
                 <HeaderComponent />
                 <Outlet />
             </UserContext.Provider>
+            </Provider>
         </div>
     )
 }

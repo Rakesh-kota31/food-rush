@@ -9,7 +9,7 @@ const RestaurantMenu = () => {
 
     const resInfo = useRestaurantMenu(resID);
 
-    const [status, setStatus] = useState(-1);
+    const [status, setStatus] = useState(0);
 
     const handleClick = (index) => {
         if(status === index)

@@ -3,6 +3,7 @@ import {useState} from "react"
 import {Link} from  "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import {useContext} from "react";
+import { useSelector } from "react-redux";
 
 const HeaderComponent = () => {
     const [loginbtn, setLoginBtn] = useState("Login");
@@ -10,6 +11,8 @@ const HeaderComponent = () => {
     const onlineStatus = useOnlineStatus();
 
     const logged = useContext(UserContext); 
+
+    const cartItems = useSelector((store) => store.cart.items);
 
     return (
         <div className="header">
@@ -22,7 +25,7 @@ const HeaderComponent = () => {
                     <li ><Link to="/home" className="link-component">Home</Link></li>
                     <li ><Link to="/about" className="link-component">About</Link></li>
                     <li ><Link to="/contact" className="link-component">Contact</Link></li>
-                    <li ><Link to="/cart" className="link-component">Cart</Link></li>
+                    <li ><Link to="/cart" className="link-component">Cart : {cartItems.length}</Link></li>
                 </ul>
                 <button className="login-button" onClick={
                     () => {

@@ -163,9 +163,24 @@ a:link{
     
 }
 
+.menu-item-image-container{
+    position: relative;
+    
+    border-radius: 10px;
+}
+
 .menu-item-image{
     height: 150;
     width: 150;
+   
+}
+
+.item-add-button{
+    position: absolute;
+    background-color: black;
+    color: white;
+    border: 25%;
+    cursor: pointer;
 }
 
 .menu-items-container{
@@ -218,3 +233,4 @@ a:link{
     font-size: 30px;
     margin: 0px;
 }
+
