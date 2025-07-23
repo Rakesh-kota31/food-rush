@@ -19,9 +19,9 @@ const AppComponent = () => {
         <div>
             <Provider store={appStore}>
                 <UserContext.Provider value={{"logged_in":"rakesh"}}>
-                <HeaderComponent />
-                <Outlet />
-            </UserContext.Provider>
+                    <HeaderComponent />
+                    <Outlet />
+                </UserContext.Provider>
             </Provider>
         </div>
     )
