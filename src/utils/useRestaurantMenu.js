@@ -9,7 +9,9 @@ const useRestaurantMenu = (resID) => {
     }, []);
 
     const fetchData = async () => {
-        const data = await fetch(RESTAURANT_MENU_URL + resID);
+
+        const data = await fetch("http://localhost:5000/menu/" + resID);
+       // const data = await fetch(RESTAURANT_MENU_URL + resID);
         const json = await data.json();
         //console.log(json);
         setResInfo(json.data);

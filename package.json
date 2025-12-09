@@ -1,7 +1,7 @@
 {
-  "name": "namaste-react",
+  "name": "food-rush",
   "version": "1.0.0",
-  "description": "My first react package",
+  "description": "",
   "scripts": {
     "start": "parcel index.html",
     "build": "parcel build index.html",
